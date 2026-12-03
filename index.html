@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Samina Haque — Backend Engineer</title>
+  <meta name="description" content="Samina Haque — Backend engineer with 3+ years building and operating large-scale payment systems in Go. Microservices, gRPC, Kafka, Redis, DynamoDB, Kubernetes.">
+  <meta property="og:title" content="Samina Haque — Backend Engineer">
+  <meta property="og:description" content="Backend engineer, 3+ years on large-scale payment systems. Owned a Go service carrying ~10M QR transactions per day.">
+  <meta property="og:type" content="profile">
+  <meta name="theme-color" content="#0f5c5a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5c5a'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white'%3ESH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbfbf9;
+      --surface: #ffffff;
+      --ink: #16191f;
+      --muted: #5c6370;
+      --line: #e6e7e3;
+      --accent: #0f5c5a;
+      --accent-soft: #e5f0ef;
+      --radius: 12px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111315;
+        --surface: #181b1e;
+        --ink: #e8eaed;
+        --muted: #9aa1ab;
+        --line: #272b30;
+        --accent: #6cc9c2;
+        --accent-soft: #1a2f2e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 0 22px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; align-items: center; gap: 20px; height: 56px; }
+    nav .brand { font-weight: 700; color: var(--ink); white-space: nowrap; }
+    nav ul {
+      display: flex; gap: 18px; list-style: none; margin: 0 0 0 auto; padding: 0;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    nav ul::-webkit-scrollbar { display: none; }
+    nav ul a { color: var(--muted); font-size: 14px; font-weight: 500; white-space: nowrap; }
+    nav ul a:hover { color: var(--ink); text-decoration: none; }
+    @media (max-width: 600px) { nav ul { display: none; } }
+
+    /* Hero */
+    header.hero { padding: 64px 0 40px; }
+    .hero h1 { font-size: clamp(36px, 7vw, 52px); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 10px; }
+    .hero .role { font-size: clamp(18px, 3vw, 21px); color: var(--ink); font-weight: 500; margin: 0 0 14px; }
+    .hero .meta { color: var(--muted); font-size: 15px; margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .hero .meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .hero .meta svg { width: 15px; height: 15px; flex: none; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 500;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .btn.primary { color: #0d1a19; } }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* Metrics */
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 8px 0 0; }
+    .metric { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+    .metric b { display: block; font-size: 22px; letter-spacing: -0.02em; color: var(--accent); line-height: 1.2; }
+    .metric span { display: block; font-size: 13px; color: var(--muted); line-height: 1.4; margin-top: 4px; }
+    @media (max-width: 640px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Sections */
+    section { padding: 44px 0 8px; }
+    h2 {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); margin: 0 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+    }
+    .lead { font-size: 17px; margin: 0 0 14px; }
+    ul.points { margin: 0; padding-left: 20px; }
+    ul.points li { margin-bottom: 8px; }
+    ul.points li::marker { color: var(--accent); }
+
+    /* Experience */
+    .job { margin-bottom: 30px; }
+    .job-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 16px; }
+    .job-head h3 { font-size: 18px; margin: 0; letter-spacing: -0.01em; }
+    .job-head .where { color: var(--muted); font-size: 14px; }
+    .position { margin-top: 14px; }
+    .position-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 16px; margin-bottom: 8px; }
+    .position-head strong { font-weight: 600; }
+    .date { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* Skills */
+    .skills { display: grid; gap: 16px; }
+    .skill-row { display: grid; grid-template-columns: 190px 1fr; gap: 6px 18px; }
+    .skill-row h4 { margin: 4px 0 0; font-size: 14px; font-weight: 600; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); }
+    @media (max-width: 640px) { .skill-row { grid-template-columns: 1fr; } }
+
+    /* Cards */
+    .cards { display: grid; gap: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+    .card-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 16px; }
+    .card h3 { font-size: 16px; margin: 0; }
+    .card p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+    .card .label { font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .edu { display: grid; gap: 14px; }
+    .edu-item { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 16px; }
+    .edu-item div:first-child strong { display: block; }
+    .edu-item div:first-child span { color: var(--muted); font-size: 15px; }
+
+    /* Contact */
+    .contact-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+    .contact-box p { margin: 0 0 16px; }
+    .contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .contact-list li { display: flex; align-items: center; gap: 10px; }
+    .contact-list svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+
+    footer { padding: 40px 0 48px; color: var(--muted); font-size: 13px; }
+
+    @media print {
+      nav, .actions, footer { display: none; }
+      body { background: #fff; color: #000; font-size: 12px; }
+      header.hero { padding-top: 0; }
+      section { padding-top: 18px; break-inside: avoid-page; }
+      .metric, .card, .contact-box { border-color: #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Samina Haque</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <header class="hero">
+    <h1>Samina Haque</h1>
+    <p class="role">Backend Engineer · Distributed Payment Systems</p>
+    <p class="meta">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Bengaluru, India</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Open to relocate — will require visa support for international postings</span>
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="Samina_Haque_CV.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download CV
+      </a>
+      <a class="btn" href="mailto:haque.samina16@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email
+      </a>
+      <a class="btn" href="https://linkedin.com/in/samina-haque" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn
+      </a>
+    </div>
+  </header>
+
+  <div class="metrics" aria-label="Key results">
+    <div class="metric"><b>~10M</b><span>QR transactions per day through the Go service I owned</span></div>
+    <div class="metric"><b>300+ → &lt;80</b><span>Weekly production alerts after impact-based alerting</span></div>
+    <div class="metric"><b>90%</b><span>Less manual FinOps effort from automated reconciliation</span></div>
+    <div class="metric"><b>$3.2M</b><span>Monthly GMV unlocked via Credit Card on UPI</span></div>
+  </div>
+
+  <section id="about">
+    <h2>About</h2>
+    <p class="lead">I am a backend engineer with 3+ years designing and operating large-scale payment systems. At Razorpay I owned the Go service that carries roughly 10 million QR transactions per day at a 60–115 TPS daily average.</p>
+    <ul class="points">
+      <li>I build distributed services in Go, Python and C++: microservice decomposition, gRPC contracts, Kafka event-driven workflows, relational and key-value data modelling, and Redis caching and idempotency.</li>
+      <li>I practise reliability alongside delivery: on-call for live payment traffic, major incident triage and mitigation, root cause analysis, FMEA documentation, post-incident review, impact-based alerting and toil reduction.</li>
+      <li>I work beyond my own code: I conduct technical interviews, mentor new joiners, run knowledge-transfer sessions for the team and senior leadership, and take large project plans through senior review to a decision.</li>
+      <li>I use AI and LLM tooling as a standard part of design and delivery — from high-level design to code review and incident triage — and validate every output for correctness and security before it reaches production.</li>
+    </ul>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Razorpay</h3>
+        <span class="where">Bengaluru</span>
+      </div>
+
+      <div class="position">
+        <div class="position-head">
+          <strong>Senior Software Development Engineer</strong>
+          <span class="date">Apr 2026 – Oct 2026</span>
+        </div>
+        <ul class="points">
+          <li>Owned the Go microservice for UPI and QR payment processing (~10M transactions/day, 60–115 TPS daily average); built its REST APIs, reminder services and error-code mapping across gateway responses.</li>
+          <li>Migrated a high-throughput UPI/QR PHP monolith to Go microservices in staged phases, with no disruption to production.</li>
+          <li>Planned the migration with senior stakeholders and took the high-level design through architecture review to a decision; used LLM tooling to produce the HLD and supporting infrastructure, and validated every generated artefact.</li>
+          <li>Migrated large MySQL datasets to DynamoDB, remodelling relational schemas into partition- and sort-key designs driven by access patterns, with the cutover on live production traffic.</li>
+          <li>Ran the migration behind TiDB as a single MySQL-compatible query layer, so records split across both stores stayed retrievable from one endpoint and no data was lost.</li>
+          <li>Introduced Redis as a distributed cache and idempotency layer on the payment path to detect duplicate requests, keep retried callbacks and writes idempotent, and serve hot reads under peak QR load.</li>
+          <li>Designed gRPC service contracts in Protocol Buffers and Kafka event-driven workflows for asynchronous payment processing, with Airflow DAGs for scheduled jobs.</li>
+          <li>Conducted technical interviews, acted as onboarding buddy for new joiners, and delivered knowledge-transfer sessions to the team and senior leadership.</li>
+        </ul>
+      </div>
+
+      <div class="position">
+        <div class="position-head">
+          <strong>Software Development Engineer</strong>
+          <span class="date">Oct 2023 – Mar 2026</span>
+        </div>
+        <ul class="points">
+          <li>Provisioned production infrastructure for microservice deployments from scratch with Kubernetes, Spinnaker CI/CD and Jenkins, making provisioning and releases repeatable.</li>
+          <li>Held on-call for live UPI and QR traffic: led triage and mitigation across multiple major incidents, including silent data-integrity defects in legacy code, and drove RCA, FMEA and post-incident review. Converted recurring failures into permanent fixes, such as refactoring nested database transactions in the legacy PHP monolith through staged releases.</li>
+          <li>Instrumented payment services with Prometheus metrics and built Grafana dashboards on PromQL; defined impact-based alert rules that cut weekly production alerts from 300+ to under 80.</li>
+          <li>Led end-to-end integration of external gateway partners — IDFC, HDFC Mintoak, Amazon Pay and MindGate — with per-gateway callback validation and terminal-level encryption and decryption.</li>
+          <li>Set gateway rate limits and per-merchant TPS provisioning to keep merchant traffic within downstream gateway capacity.</li>
+          <li>Automated settlement reconciliation across major UPI and QR gateways for online and offline flows, cutting manual FinOps effort by 90%.</li>
+          <li>Designed config-driven merchant provisioning in Go and PHP that cut onboarding time and unlocked $3.2M monthly GMV via Credit Card on UPI.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Vidal Health</h3>
+        <span class="where">Bengaluru</span>
+      </div>
+      <div class="position">
+        <div class="position-head">
+          <strong>ML Engineer</strong>
+          <span class="date">Jul 2023 – Oct 2023</span>
+        </div>
+        <ul class="points">
+          <li>Developed a customer support chatbot with Rasa and LLMs, automating query resolution through NLP-driven conversations.</li>
+          <li>Engineered a secure backend with identity verification for document access, lifting self-service resolution rates by over 60%.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Research Internships</h3>
+      </div>
+      <div class="position">
+        <div class="position-head">
+          <strong>C-DAC — Research Intern <span class="date">(Remote)</span></strong>
+          <span class="date">Jul 2020 – Sep 2020</span>
+        </div>
+        <ul class="points">
+          <li>High-performance computing for multithreaded block matrix multiplication with OpenMP, reducing execution time from 0.007 s to 0.001 s.</li>
+        </ul>
+      </div>
+      <div class="position">
+        <div class="position-head">
+          <strong>Indian Statistical Institute, Kolkata — Research Intern</strong>
+          <span class="date">Jul 2019 – Sep 2019</span>
+        </div>
+        <ul class="points">
+          <li>Trained in machine learning and NLP; built a sentiment classification model with NLTK and support vector machines on movie review datasets.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill-row"><h4>Languages</h4><div class="tags"><span class="tag">Go</span><span class="tag">Python</span><span class="tag">C/C++</span><span class="tag">PHP</span><span class="tag">SQL</span></div></div>
+      <div class="skill-row"><h4>Distributed Systems</h4><div class="tags"><span class="tag">Microservices</span><span class="tag">gRPC &amp; Protocol Buffers</span><span class="tag">REST API design</span><span class="tag">Kafka</span><span class="tag">Idempotency &amp; duplicate detection</span><span class="tag">Concurrency &amp; multithreading</span><span class="tag">High availability</span><span class="tag">Scalability</span><span class="tag">System design</span></div></div>
+      <div class="skill-row"><h4>Data &amp; Caching</h4><div class="tags"><span class="tag">MySQL</span><span class="tag">DynamoDB</span><span class="tag">TiDB</span><span class="tag">Redis</span><span class="tag">Large-scale data migration</span><span class="tag">Airflow</span></div></div>
+      <div class="skill-row"><h4>Platform &amp; Delivery</h4><div class="tags"><span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">Spinnaker CI/CD</span><span class="tag">Jenkins</span></div></div>
+      <div class="skill-row"><h4>Observability</h4><div class="tags"><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Impact-based alerting</span><span class="tag">Telemetry &amp; metrics</span></div></div>
+      <div class="skill-row"><h4>Payments</h4><div class="tags"><span class="tag">Gateway rate limiting</span><span class="tag">Per-merchant TPS provisioning</span><span class="tag">Callback validation</span><span class="tag">Terminal-level encryption</span></div></div>
+      <div class="skill-row"><h4>Production Ownership</h4><div class="tags"><span class="tag">On-call</span><span class="tag">Incident triage &amp; mitigation</span><span class="tag">Root cause analysis</span><span class="tag">FMEA</span><span class="tag">Post-incident review</span><span class="tag">Toil reduction</span></div></div>
+      <div class="skill-row"><h4>AI-Assisted Engineering</h4><div class="tags"><span class="tag">Claude</span><span class="tag">Claude Code</span><span class="tag">Codex</span><span class="tag">Cursor</span><span class="tag">LiteLLM</span><span class="tag">Reusable agent skills</span></div></div>
+      <div class="skill-row"><h4>Machine Learning</h4><div class="tags"><span class="tag">Rasa</span><span class="tag">LLM applications</span><span class="tag">U-Net segmentation</span><span class="tag">CNN attention</span><span class="tag">NLTK</span><span class="tag">SVM</span></div></div>
+      <div class="skill-row"><h4>Leadership</h4><div class="tags"><span class="tag">Technical interviewing</span><span class="tag">Mentoring</span><span class="tag">Knowledge transfer</span><span class="tag">Stakeholder review</span><span class="tag">Partner coordination</span></div></div>
+      <div class="skill-row"><h4>Familiar With</h4><div class="tags"><span class="tag">Terraform</span><span class="tag">OpenTelemetry</span><span class="tag">OpenMP</span></div></div>
+      <div class="skill-row"><h4>Spoken Languages</h4><div class="tags"><span class="tag">English (business level)</span><span class="tag">Japanese (learning)</span></div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="label">Master's thesis</span>
+        <div class="card-head"><h3>Online Algorithms for Ski Rental Problem with Advice</h3><span class="date">May 2022 – Jun 2023</span></div>
+        <p>Expert-driven online algorithms using Gaussian and Gamma predictions, reaching optimal decisions at constant time and space complexity. Evaluated across distributions and sample sizes to show the trade-off between robustness and prediction accuracy.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>3D Volumetric Visualization and Localization of Spine Tumors from MRI</h3><span class="date">Oct 2020 – May 2021</span></div>
+        <p>Segmented 3D spine regions on 25 T2-weighted MRI datasets with U-Net and leave-three-out cross-validation: 80% accuracy and 3-minute reconstruction for deformity detection.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Enhanced Channel-Wise Attention-Based CNN</h3><span class="date">Mar 2022 – May 2022</span></div>
+        <p>Improved CNN feature representation with channel-wise attention and skip connections, benchmarked against state-of-the-art models.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>YOLACT: Real-Time Instance Segmentation</h3><span class="date">Jan 2022 – May 2022</span></div>
+        <p>Implemented a fully convolutional model for real-time instance segmentation: 29.8 mAP on MS COCO at 33.5 fps on a single Titan Xp.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>AI-Based Smart Water Meter</h3><span class="date">Aug 2019 – Oct 2019</span></div>
+        <p>Machine learning tools to detect excessive water usage from historical consumption records and forecast future excess flow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu">
+      <div class="edu-item">
+        <div><strong>Indian Institute of Technology, Hyderabad</strong><span>M.Tech in Computer Science and Engineering — CGPA 7.98</span></div>
+        <span class="date">Aug 2021 – Jul 2023</span>
+      </div>
+      <div class="edu-item">
+        <div><strong>University of Calcutta</strong><span>B.Tech in Information Technology — CGPA 9.31</span></div>
+        <span class="date">Jul 2017 – May 2021</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="recognition">
+    <h2>Publication &amp; Awards</h2>
+    <ul class="points">
+      <li><strong>Geriatric Care</strong> — Jadavpur University Journal Souvenir, Metallix: Abstracts for WALLs (Mar 2019). A technology-assisted care framework for the elderly, connecting nursing centres, customers and medical experts within a secured network.</li>
+      <li>Hult Prize on-campus winner (2018, 2019)</li>
+      <li>Bengalathon finalist, Govt. of West Bengal (2018, 2019)</li>
+      <li>First Prize, TATA Social Maverick Challenge (2019)</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-box">
+      <p>Open to backend and distributed-systems roles. The fastest way to reach me is by email.</p>
+      <ul class="contact-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:haque.samina16@gmail.com">haque.samina16@gmail.com</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+919434554470">+91 94345 54470</a></li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg><a href="https://linkedin.com/in/samina-haque" target="_blank" rel="noopener">linkedin.com/in/samina-haque</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Samina Haque</div>
+</footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
